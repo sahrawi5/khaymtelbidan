@@ -1388,5 +1388,11 @@
   refreshFavUI();
 })();
 </script>
-</body>
+<script>
+const ASSETS=["14ab82318e79.mp3", "2e7354aacc70.jpg", "51060a8629ec.jpg", "5cae780b0f77.webp", "5e17f8f66b82.jpg", "746febcb7c93.webp", "987d616e914f.mp3", "9d1b3f448b12.jpg", "b2300e67b699.jpg", "b50148c797a0.mp3", "b726cc70fbf1.webp", "be1ba5f1d15e.jpg", "be225a52c697.mp3", "c71b932afe80.webp", "e1a5318cb2ac.mp3", "fcdda757cae9.mp3"];const URLS={};
+async function loadAssets(){for(const f of ASSETS){try{const t=await(await fetch("assets/"+f+".b64")).text();const bin=atob(t.trim());const bytes=new Uint8Array(bin.length);for(let i=0;i<bin.length;i++)bytes[i]=bin.charCodeAt(i);const type=f.endsWith(".mp3")?"audio/mpeg":f.endsWith(".webp")?"image/webp":"image/jpeg";URLS["assets/"+f]=URL.createObjectURL(new Blob([bytes],{type}));}catch(e){}}fixDom();}
+function fixDom(){document.querySelectorAll("*").forEach(el=>{for(const a of ["src","href","poster"]){const v=el.getAttribute&&el.getAttribute(a);if(v&&URLS[v])el.setAttribute(a,URLS[v]);}const st=el.getAttribute&&el.getAttribute("style");if(st){let n=st;for(const k in URLS)n=n.split(k).join(URLS[k]);if(n!==st)el.setAttribute("style",n);}});document.querySelectorAll("style").forEach(el=>{let n=el.textContent;for(const k in URLS)n=n.split(k).join(URLS[k]);if(n!==el.textContent)el.textContent=n;});}
+new MutationObserver(()=>fixDom()).observe(document.documentElement,{childList:true,subtree:true});
+document.addEventListener("DOMContentLoaded",loadAssets);loadAssets();
+</script></body>
 </html>
